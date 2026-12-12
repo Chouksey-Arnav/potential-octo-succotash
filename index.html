@@ -1,24 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Viewport meta tag for responsive scaling across mobile, tablet, and desktop -->
   <meta charset="UTF-8">
-  <title>Stevie Emerson - New Index</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stevie Emerson - New Videos</title>
+  <!-- Load Inter font and Tailwind CSS for clean, accessible typography and layout -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+  <!-- Main container centered with responsive horizontal padding -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Page header -->
+    <header class="mb-8 border-b border-slate-200 pb-4">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Stevie Emerson Videos
+      </h1>
+    </header>
 
-  <h1>Stevie Emerson - New Index</h1>
+    <!-- List of embedded videos -->
+    <section aria-label="Embedded YouTube Videos" class="space-y-10">
+      <!-- Video 1 -->
+      <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Rom-Coms vs. Real Life
+        </h2>
+        <p class="text-sm text-slate-500 mt-1 mb-4">
+          Published: <time datetime="2024-08-18">August 18, 2024</time>
+        </p>
+        <div class="relative w-full overflow-hidden rounded-lg bg-slate-900" style="padding-top: 56.25%;">
+          <iframe
+            class="absolute inset-0 w-full h-full border-0"
+            src="https://www.youtube.com/embed/b2dLn_0eSDw"
+            title="Rom-Coms vs. Real Life"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </article>
 
-  <h2>1. Whose Underwear Is This? (March 23, 2026)</h2>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/OqUSwyNYa-Q" title="Whose Underwear Is This?" frameborder="0" allowfullscreen></iframe>
+      <!-- Video 2 -->
+      <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Does This Mean We're Breaking Up?
+        </h2>
+        <p class="text-sm text-slate-500 mt-1 mb-4">
+          Published: <time datetime="2024-10-25">October 25, 2024</time>
+        </p>
+        <div class="relative w-full overflow-hidden rounded-lg bg-slate-900" style="padding-top: 56.25%;">
+          <iframe
+            class="absolute inset-0 w-full h-full border-0"
+            src="https://www.youtube.com/embed/wOBoE0h4oPY"
+            title="Does This Mean We're Breaking Up?"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </article>
 
-  <h2>2. When You Meet Your Work Crush's Boyfriend (April 21, 2026)</h2>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/A5AJSmIysrs" title="When You Meet Your Work Crush's Boyfriend" frameborder="0" allowfullscreen></iframe>
+      <!-- Video 3 -->
+      <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          The Titanic, but if Jack Was a F*%k Boy
+        </h2>
+        <p class="text-sm text-slate-500 mt-1 mb-4">
+          Published: <time datetime="2024-11-03">November 3, 2024</time>
+        </p>
+        <div class="relative w-full overflow-hidden rounded-lg bg-slate-900" style="padding-top: 56.25%;">
+          <iframe
+            class="absolute inset-0 w-full h-full border-0"
+            src="https://www.youtube.com/embed/Vbe4LvloqxQ"
+            title="The Titanic, but if Jack Was a F*%k Boy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </article>
 
-  <h2>3. When You're Not Sure If She Has a Boyfriend (May 8, 2026)</h2>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/1JQtFM1kUJ8" title="When You're Not Sure If She Has a Boyfriend" frameborder="0" allowfullscreen></iframe>
+      <!-- Video 4 -->
+      <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Are You Sleeping with the Pizza Girl?
+        </h2>
+        <p class="text-sm text-slate-500 mt-1 mb-4">
+          Published: <time datetime="2025-08-28">August 28, 2025</time>
+        </p>
+        <div class="relative w-full overflow-hidden rounded-lg bg-slate-900" style="padding-top: 56.25%;">
+          <iframe
+            class="absolute inset-0 w-full h-full border-0"
+            src="https://www.youtube.com/embed/mi5VNU8RyPM"
+            title="Are You Sleeping with the Pizza Girl?"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </article>
 
-  <h2>4. When She's a 10 but You're Chopped (May 11, 2026)</h2>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/T-3opne_MZs" title="When She's a 10 but You're Chopped" frameborder="0" allowfullscreen></iframe>
+      <!-- Video 5 -->
+      <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Babe, Where Do You Want to Eat?
+        </h2>
+        <p class="text-sm text-slate-500 mt-1 mb-4">
+          Published: <time datetime="2025-09-03">September 3, 2025</time>
+        </p>
+        <div class="relative w-full overflow-hidden rounded-lg bg-slate-900" style="padding-top: 56.25%;">
+          <iframe
+            class="absolute inset-0 w-full h-full border-0"
+            src="https://www.youtube.com/embed/x5IJQfHgRpE"
+            title="Babe, Where Do You Want to Eat?"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </article>
 
+      <!-- Video 6 -->
+      <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          When Your Girl Picks Your Halloween Costume #shorts
+        </h2>
+        <p class="text-sm text-slate-500 mt-1 mb-4">
+          Published: <time datetime="2025-10-14">October 14, 2025</time>
+        </p>
+        <div class="relative w-full overflow-hidden rounded-lg bg-slate-900" style="padding-top: 56.25%;">
+          <iframe
+            class="absolute inset-0 w-full h-full border-0"
+            src="https://www.youtube.com/embed/HDpmPP-FEaY"
+            title="When Your Girl Picks Your Halloween Costume #shorts"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
