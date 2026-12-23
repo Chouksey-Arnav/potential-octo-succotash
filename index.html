@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stevie Emerson — New Unseen Set</title>
+  <title>NF-UNSW-NB15-v2 SSL Research Study Guide</title>
   <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-alt: #1a2234;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,214 +23,364 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0e0e11;
-      color: #f4f4f5;
-      padding: 2.5rem 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem 4rem;
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
     header {
       margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 600;
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
     }
 
-    p.subtitle {
-      color: #a1a1aa;
-      margin-top: 0.35rem;
-      font-size: 0.95rem;
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 720px;
     }
 
-    .grid {
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .summary-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .summary-banner h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .summary-item span {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.925rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
-      background: #17171b;
-      border: 1px solid #27272e;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
     }
 
-    .card:hover {
-      border-color: #52525b;
-      transform: translateY(-2px);
-    }
-
-    .video-wrapper {
+    .video-wrap {
       position: relative;
+      width: 100%;
       padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
+      background: #000;
     }
 
-    .video-wrapper iframe {
+    .video-wrap iframe {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
     }
 
     .card-body {
-      padding: 1rem 1.1rem;
+      padding: 1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.45rem;
     }
 
-    .card-title {
+    .card-body h3 {
       font-size: 1rem;
-      font-weight: 500;
-      color: #fafafa;
-      line-height: 1.35;
+      font-weight: 600;
     }
 
-    .card-meta {
+    .meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: #c9d4e6;
+      flex: 1;
+    }
+
+    .fallback-link {
+      display: inline-block;
+      margin-top: 0.5rem;
       font-size: 0.85rem;
-      color: #a1a1aa;
-      margin-top: 0.3rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .fallback-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Stevie Emerson</h1>
-      <p class="subtitle">New Unseen 8-Video Set</p>
+      <h1>NF-UNSW-NB15-v2 SSL Research Study Guide</h1>
+      <p>
+        Watch these 6 videos in order to build a complete high-level mental model of your 1% labeled semi-supervised learning pipeline, View 1 vs. View 2 diagnostics, and evaluation metrics.
+      </p>
+      <nav class="nav">
+        <a href="#metrics">1. Metrics &amp; PR-AUC</a>
+        <a href="#ssl">2. Self-Training &amp; Pseudo-Labeling</a>
+        <a href="#multiview">3. Multi-View &amp; Co-Training</a>
+        <a href="#dataset">4. Dataset Context</a>
+      </nav>
     </header>
 
-    <main class="grid">
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/bF0A8k40gKk"
-            title="The Wife Swap"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+    <div class="summary-banner">
+      <h2>The 60-Second "Whole Project" Translation</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <strong>1. Split with a Firewall</strong>
+          <span>Hold out 20% for testing, fit scalers only on training data, and hide 99% of the training pool's labels (L = 1%, U = 99%).</span>
         </div>
-        <div class="card-body">
-          <h2 class="card-title">The Wife Swap</h2>
-          <p class="card-meta">@stevie_emerson</p>
+        <div class="summary-item">
+          <strong>2. Drop the Noisy View</strong>
+          <span>Combining View 1 and View 2 at 1% labels hurt ranking (0.8265 PR-AUC vs. 0.8772 for View 1 alone), so View 2 was dropped.</span>
         </div>
-      </article>
+        <div class="summary-item">
+          <strong>3. Quantile Cliff Pseudo-Labeling</strong>
+          <span>View 1 probabilities jumped from 0.034 (96th) to 0.832 (97th), letting you cleanly auto-label most of U.</span>
+        </div>
+        <div class="summary-item">
+          <strong>4. Retrain for Purity</strong>
+          <span>Tightening t_attack to 0.95 hit 0.9810 pseudo-label attack precision and lifted test PR-AUC to 0.8943.</span>
+        </div>
+      </div>
+    </div>
 
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/XywXO63TMT4"
-            title="How Guys Act Around Their Girl vs. The Guys"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">How Guys Act Around Their Girl vs. The Guys</h2>
-          <p class="card-meta">@stevie_emerson</p>
-        </div>
-      </article>
+    <section id="metrics">
+      <h2><span class="badge">Step 1</span> Precision, Recall &amp; PR-AUC</h2>
+      <p class="section-subtitle">Why accuracy misleads on 96% benign traffic and why PR-AUC is your headline metric.</p>
+      <div class="video-grid">
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/4jRBRDbJemM"
+              title="ROC and AUC, Clearly Explained!"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <h3>ROC and AUC, Clearly Explained!</h3>
+            <div class="meta">StatQuest with Josh Starmer &bull; 16:17</div>
+            <p>Covers thresholds, confusion matrices, and why Precision-Recall graphs matter when classes are heavily skewed.</p>
+            <a class="fallback-link" href="https://www.youtube.com/watch?v=4jRBRDbJemM" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/-fS7khbavLY"
-            title="Were You Just Watching Me Work Out? (Part 2)"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">Were You Just Watching Me Work Out? (Part 2)</h2>
-          <p class="card-meta">@stevie_emerson</p>
-        </div>
-      </article>
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/fF0MvCPsEp8"
+              title="Precision-Recall Curves and AUPRC"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <h3>Precision-Recall Curves and AUPRC</h3>
+            <div class="meta">Rachit Toshniwal &bull; 5:17</div>
+            <p>Short refresher on the exact ranking metric you tracked across your experiments (0.8265 &rarr; 0.8772 &rarr; 0.8943).</p>
+            <a class="fallback-link" href="https://www.youtube.com/watch?v=fF0MvCPsEp8" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/73n0DTSf5MU"
-            title="When You Finally Talk to Your Gym Crush"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">When You Finally Talk to Your Gym Crush</h2>
-          <p class="card-meta">@stevie_emerson</p>
-        </div>
-      </article>
+    <section id="ssl">
+      <h2><span class="badge">Step 2</span> Self-Training &amp; Pseudo-Labeling</h2>
+      <p class="section-subtitle">How training on 1% real labels lets your model generate high-purity labels on the remaining 99%.</p>
+      <div class="video-grid">
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/C3Lr6Waw66g"
+              title="What is Semi-Supervised Learning?"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <h3>What is Semi-Supervised Learning?</h3>
+            <div class="meta">IBM Technology &bull; 10:14</div>
+            <p>Clean high-level overview of combining small labeled sets with large unlabeled pools.</p>
+            <a class="fallback-link" href="https://www.youtube.com/watch?v=C3Lr6Waw66g" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/2uJxqfAZp9Y"
-            title="The Gym BBL"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">The Gym BBL</h2>
-          <p class="card-meta">@stevie_emerson</p>
-        </div>
-      </article>
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/JiqwSwpDeBI"
+              title="Self-supervised learning and pseudo-labelling"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <h3>Self-supervised learning and pseudo-labelling</h3>
+            <div class="meta">Samuel Albanie &bull; 24:25</div>
+            <p>Deeper lecture on pseudo-labeling mechanics and why thresholding protects against confirmation bias.</p>
+            <a class="fallback-link" href="https://www.youtube.com/watch?v=JiqwSwpDeBI" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/A5AJSmIysrs"
-            title="When You Meet Your Work Crush's Boyfriend"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">When You Meet Your Work Crush's Boyfriend</h2>
-          <p class="card-meta">@stevie_emerson</p>
-        </div>
-      </article>
+    <section id="multiview">
+      <h2><span class="badge">Step 3</span> Multi-View &amp; Co-Training</h2>
+      <p class="section-subtitle">Understanding why View 1 + View 2 agreement failed as an attack veto.</p>
+      <div class="video-grid">
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/zxizTskX1cw"
+              title="Semi-Supervised Learning Explained"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <h3>Semi-Supervised Learning Explained</h3>
+            <div class="meta">AI with Noor &bull; 15:38</div>
+            <p>Walks through self-training, co-training, and the assumptions behind multi-view learning.</p>
+            <a class="fallback-link" href="https://www.youtube.com/watch?v=zxizTskX1cw" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/oUXNusdPetE"
-            title="How Guys Talk About a Date vs. What Actually Happens"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">How Guys Talk About a Date vs. What Actually Happens</h2>
-          <p class="card-meta">@stevie_emerson</p>
-        </div>
-      </article>
+    <section id="dataset">
+      <h2><span class="badge">Step 4</span> Dataset Context</h2>
+      <p class="section-subtitle">Grounding your NetFlow features and attack families in real intrusion detection.</p>
+      <div class="video-grid">
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/X545MrJ4-Qg"
+              title="UNSW NB15 Network Intrusion Detection - Overview"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <h3>UNSW NB15 Network Intrusion Detection - Overview</h3>
+            <div class="meta">AliK604 &bull; 8:04</div>
+            <p>Quick overview of the network traffic features and attack categories inside UNSW-NB15.</p>
+            <a class="fallback-link" href="https://www.youtube.com/watch?v=X545MrJ4-Qg" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/9aCX5J7EPxI"
-            title="Undercover Mother"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">Undercover Mother</h2>
-          <p class="card-meta">@stevie_emerson</p>
-        </div>
-      </article>
-    </main>
+    <footer>
+      If any embedded video is blocked by your browser or network, click the "Watch on YouTube &rarr;" link below its card.
+    </footer>
   </div>
 </body>
 </html>
